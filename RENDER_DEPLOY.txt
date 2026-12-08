@@ -1,0 +1,11 @@
+RENDER DEPLOY SETTINGS
+
+Service type: Web Service
+Runtime: Node
+Build Command: npm install
+Start Command: npm start
+Node: 18+
+
+Keep index.html, server.js, package.json and words.json in the repository root.
+Do not upload the enclosing ZIP folder as an extra nested directory.
+The server listens on process.env.PORT automatically.

@@ -1,0 +1,1202 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>War Word Battle 3</title><style>*{box-sizing:border-box}:root{--accent:#4338ca;--accent2:#7c3aed;--page:#eef2ff;--ink:#18234b;--surface:#fff}body{margin:0;background:var(--page);color:var(--ink);font:16px system-ui;transition:background .2s,color .2s}main{max-width:650px;margin:auto;padding:20px}header{background:linear-gradient(125deg,var(--accent),var(--accent2));color:white;padding:24px;border-radius:24px}h1{margin:0;font-size:28px}section{background:var(--surface);border-radius:22px;padding:20px;margin-top:16px;box-shadow:0 8px 24px #312e8110}button,select,input{font:inherit;padding:13px;border:1px solid #dbe2ff;border-radius:12px;margin:5px 0;max-width:100%}button{background:var(--accent);color:white;cursor:pointer;font-weight:650}button:disabled{opacity:.5}.battle-hud{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.fighter{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px}.hp{height:12px;background:#fee2e2;border-radius:99px;overflow:hidden}.hp>i{display:block;height:100%;background:#16a34a;transition:width .25s,background .25s}.fighter.hit{animation:hit .35s}.fighter.hit .hp>i{background:#dc2626}@keyframes hit{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.shop-item{border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin:10px 0;background:#fff}.wallet{background:#ede9fe;padding:12px;border-radius:12px;font-weight:700}.inventory-card{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #e2e8f0;border-radius:14px;padding:13px;margin:9px 0}.battle-items{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.battle-items button{font-size:14px;padding:9px}.settings-row{padding:12px 0;border-bottom:1px solid #e2e8f0}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatches button{width:42px;height:42px;padding:0;border:3px solid white;outline:1px solid #cbd5e1}.bot-banner{display:flex;align-items:center;gap:12px;padding:14px;background:linear-gradient(120deg,#1e1b4b,#6d28d9);color:white;border-radius:16px}.bot-avatar{font-size:44px}.arena3d{display:flex;justify-content:space-around;align-items:end;gap:18px;padding:18px 8px;background:radial-gradient(ellipse at center,#312e81,#090b1d 75%);border:1px solid #7c3aed;border-radius:20px;margin:12px 0;perspective:700px;min-height:170px}.fighter3d{font-size:64px;filter:drop-shadow(0 12px 8px #0009);animation:fighterFloat 2.4s ease-in-out infinite;transform-style:preserve-3d}.fighter3d.enemy{animation-delay:.7s;transform:rotateY(-12deg)}.fighter3d.player{transform:rotateY(12deg)}@keyframes fighterFloat{0%,100%{transform:translateY(0) rotateY(12deg)}50%{transform:translateY(-10px) rotateY(-5deg)}}.wheel{width:min(280px,80vw);aspect-ratio:1;border-radius:50%;margin:18px auto;border:9px solid #fbbf24;background:conic-gradient(#111827 0 27%,#f8fafc 27% 60%,#d97706 60% 80%,#7c3aed 80% 95%,#ef4444 95% 100%);display:grid;place-items:center;box-shadow:0 0 28px #f59e0b88;transition:transform 2.5s cubic-bezier(.12,.75,.18,1);color:white;text-shadow:0 2px 4px #000;font-weight:900}.wheel span{background:#111827dd;padding:14px;border-radius:50%}.loot-card{border:1px solid #fbbf24;background:linear-gradient(135deg,#1e1b4b,#312e81);color:white;border-radius:16px;padding:14px;margin:10px 0}.hp-label{display:flex;justify-content:space-between;font-weight:700;font-size:14px}button.alt{background:#e0e7ff;color:#3730a3}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid button{min-height:65px}#word{font-size:32px;text-align:center;padding:24px;background:#f5f3ff;border-radius:16px;overflow-wrap:anywhere}progress{width:100%;accent-color:#7c3aed}small{color:#64748b}#status{min-height:24px}label{display:block} @media(max-width:360px){.grid{grid-template-columns:1fr}}</style><main><header><small style="color:#ddd6fe">LEARN • PLAY • GROW</small><h1>War Word Battle</h1><p id="level"></p></header><section id="home"><h2>O‘rganishni boshlang!</h2><label>Tarjima yo‘nalishi <select id="dir"><option value="en:uz">English → Uzbek</option><option value="uz:en">Uzbek → English</option><option value="ru:uz">Russian → Uzbek</option><option value="uz:ru">Uzbek → Russian</option><option value="en:ru">English → Russian</option><option value="ru:en">Russian → English</option></select></label><label>Har savol uchun <select id="seconds"><option>15</option><option selected>20</option><option>30</option></select> soniya</label><div class="grid"><button onclick="cards()">🃏 Kartochkalar</button><button onclick="quiz()">⚡ Taymerli test</button><button onclick="dictionary()">📚 So‘zlar</button><button onclick="online()">🏆 Online battle</button><button onclick="results()">📈 Natijalar</button><button onclick="exam()">🎓 Daraja sinovi</button><button onclick="shop()">🛒 Magazin</button><button onclick="inventory()">🎒 Inventar</button><button onclick="aiBattle()">🤖 AI BOT</button><button onclick="dailyWheel()">🎡 Kunlik baraban</button><button onclick="settings()">⚙️ Sozlamalar</button></div></section><section id="panel" hidden><button class="alt" onclick="back()">← Orqaga / Chiqish</button><h2 id="title"></h2><div id="content"></div><p id="status" role="status"></p></section></main><script>
+const WORDS=[
+  {
+    "id": "w001",
+    "en": "book",
+    "uz": "kitob",
+    "ru": "книга",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w002",
+    "en": "pen",
+    "uz": "ruchka",
+    "ru": "ручка",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w003",
+    "en": "pencil",
+    "uz": "qalam",
+    "ru": "карандаш",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w004",
+    "en": "notebook",
+    "uz": "daftar",
+    "ru": "тетрадь",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w005",
+    "en": "bag",
+    "uz": "sumka",
+    "ru": "сумка",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w006",
+    "en": "table",
+    "uz": "stol",
+    "ru": "стол",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w007",
+    "en": "chair",
+    "uz": "stul",
+    "ru": "стул",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w008",
+    "en": "door",
+    "uz": "eshik",
+    "ru": "дверь",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w009",
+    "en": "window",
+    "uz": "deraza",
+    "ru": "окно",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w010",
+    "en": "house",
+    "uz": "uy",
+    "ru": "дом",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w011",
+    "en": "room",
+    "uz": "xona",
+    "ru": "комната",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w012",
+    "en": "bed",
+    "uz": "karavot",
+    "ru": "кровать",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w013",
+    "en": "blanket",
+    "uz": "adyol",
+    "ru": "одеяло",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w014",
+    "en": "pillow",
+    "uz": "yostiq",
+    "ru": "подушка",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w015",
+    "en": "cup",
+    "uz": "piyola",
+    "ru": "чашка",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w016",
+    "en": "plate",
+    "uz": "likopcha",
+    "ru": "тарелка",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w017",
+    "en": "spoon",
+    "uz": "qoshiq",
+    "ru": "ложка",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w018",
+    "en": "fork",
+    "uz": "sanchqi",
+    "ru": "вилка",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w019",
+    "en": "knife",
+    "uz": "pichoq",
+    "ru": "нож",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w020",
+    "en": "bottle",
+    "uz": "shisha idish",
+    "ru": "бутылка",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w021",
+    "en": "apple",
+    "uz": "olma",
+    "ru": "яблоко",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w022",
+    "en": "pear",
+    "uz": "nok",
+    "ru": "груша",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w023",
+    "en": "banana",
+    "uz": "banan",
+    "ru": "банан",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w024",
+    "en": "orange",
+    "uz": "apelsin",
+    "ru": "апельсин",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w025",
+    "en": "peach",
+    "uz": "shaftoli",
+    "ru": "персик",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w026",
+    "en": "lemon",
+    "uz": "limon",
+    "ru": "лимон",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w027",
+    "en": "carrot",
+    "uz": "sabzi",
+    "ru": "морковь",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w028",
+    "en": "potato",
+    "uz": "kartoshka",
+    "ru": "картофель",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w029",
+    "en": "tomato",
+    "uz": "pomidor",
+    "ru": "помидор",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w030",
+    "en": "cucumber",
+    "uz": "bodring",
+    "ru": "огурец",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w031",
+    "en": "onion",
+    "uz": "piyoz",
+    "ru": "лук",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w032",
+    "en": "egg",
+    "uz": "tuxum",
+    "ru": "яйцо",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w033",
+    "en": "cake",
+    "uz": "tort",
+    "ru": "торт",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w034",
+    "en": "sandwich",
+    "uz": "sendvich",
+    "ru": "бутерброд",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w035",
+    "en": "cat",
+    "uz": "mushuk",
+    "ru": "кошка",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w036",
+    "en": "dog",
+    "uz": "it",
+    "ru": "собака",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w037",
+    "en": "horse",
+    "uz": "ot",
+    "ru": "лошадь",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w038",
+    "en": "cow",
+    "uz": "sigir",
+    "ru": "корова",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w039",
+    "en": "sheep",
+    "uz": "qo‘y",
+    "ru": "овца",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w040",
+    "en": "goat",
+    "uz": "echki",
+    "ru": "коза",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w041",
+    "en": "rabbit",
+    "uz": "quyon",
+    "ru": "кролик",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w042",
+    "en": "bird",
+    "uz": "qush",
+    "ru": "птица",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w043",
+    "en": "duck",
+    "uz": "o‘rdak",
+    "ru": "утка",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w044",
+    "en": "chicken",
+    "uz": "tovuq",
+    "ru": "курица",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w045",
+    "en": "fish",
+    "uz": "baliq",
+    "ru": "рыба",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w046",
+    "en": "tree",
+    "uz": "daraxt",
+    "ru": "дерево",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w047",
+    "en": "flower",
+    "uz": "gul",
+    "ru": "цветок",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w048",
+    "en": "leaf",
+    "uz": "barg",
+    "ru": "лист",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w049",
+    "en": "stone",
+    "uz": "tosh",
+    "ru": "камень",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w050",
+    "en": "mountain",
+    "uz": "tog‘",
+    "ru": "гора",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w051",
+    "en": "river",
+    "uz": "daryo",
+    "ru": "река",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w052",
+    "en": "lake",
+    "uz": "ko‘l",
+    "ru": "озеро",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w053",
+    "en": "bridge",
+    "uz": "ko‘prik",
+    "ru": "мост",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w054",
+    "en": "road",
+    "uz": "yo‘l",
+    "ru": "дорога",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w055",
+    "en": "car",
+    "uz": "avtomobil",
+    "ru": "автомобиль",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w056",
+    "en": "bus",
+    "uz": "avtobus",
+    "ru": "автобус",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w057",
+    "en": "train",
+    "uz": "poyezd",
+    "ru": "поезд",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w058",
+    "en": "bicycle",
+    "uz": "velosiped",
+    "ru": "велосипед",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w059",
+    "en": "plane",
+    "uz": "samolyot",
+    "ru": "самолёт",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w060",
+    "en": "boat",
+    "uz": "qayiq",
+    "ru": "лодка",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w061",
+    "en": "shirt",
+    "uz": "ko‘ylak",
+    "ru": "рубашка",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w062",
+    "en": "jacket",
+    "uz": "kurtka",
+    "ru": "куртка",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w063",
+    "en": "coat",
+    "uz": "palto",
+    "ru": "пальто",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w064",
+    "en": "hat",
+    "uz": "bosh kiyim",
+    "ru": "шапка",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w065",
+    "en": "scarf",
+    "uz": "sharf",
+    "ru": "шарф",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w066",
+    "en": "shoe",
+    "uz": "poyabzal",
+    "ru": "туфля",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w067",
+    "en": "sock",
+    "uz": "paypoq",
+    "ru": "носок",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w068",
+    "en": "belt",
+    "uz": "kamar",
+    "ru": "ремень",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w069",
+    "en": "watch",
+    "uz": "qo‘l soati",
+    "ru": "наручные часы",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w070",
+    "en": "phone",
+    "uz": "telefon",
+    "ru": "телефон",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w071",
+    "en": "computer",
+    "uz": "kompyuter",
+    "ru": "компьютер",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w072",
+    "en": "keyboard",
+    "uz": "klaviatura",
+    "ru": "клавиатура",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w073",
+    "en": "screen",
+    "uz": "ekran",
+    "ru": "экран",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w074",
+    "en": "camera",
+    "uz": "kamera",
+    "ru": "камера",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w075",
+    "en": "radio",
+    "uz": "radio",
+    "ru": "радио",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w076",
+    "en": "lamp",
+    "uz": "chiroq",
+    "ru": "лампа",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w077",
+    "en": "clock",
+    "uz": "soat",
+    "ru": "часы",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w078",
+    "en": "mirror",
+    "uz": "ko‘zgu",
+    "ru": "зеркало",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w079",
+    "en": "brush",
+    "uz": "cho‘tka",
+    "ru": "щётка",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w080",
+    "en": "comb",
+    "uz": "taroq",
+    "ru": "расчёска",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w081",
+    "en": "towel",
+    "uz": "sochiq",
+    "ru": "полотенце",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w082",
+    "en": "key",
+    "uz": "kalit",
+    "ru": "ключ",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w083",
+    "en": "lock",
+    "uz": "qulf",
+    "ru": "замок",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w084",
+    "en": "box",
+    "uz": "quti",
+    "ru": "коробка",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w085",
+    "en": "basket",
+    "uz": "savat",
+    "ru": "корзина",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w086",
+    "en": "ball",
+    "uz": "to‘p",
+    "ru": "мяч",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w087",
+    "en": "racket",
+    "uz": "raketka",
+    "ru": "ракетка",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w088",
+    "en": "toy",
+    "uz": "o‘yinchoq",
+    "ru": "игрушка",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w089",
+    "en": "doll",
+    "uz": "qo‘g‘irchoq",
+    "ru": "кукла",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w090",
+    "en": "picture",
+    "uz": "rasm",
+    "ru": "картинка",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w091",
+    "en": "map",
+    "uz": "xarita",
+    "ru": "карта",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w092",
+    "en": "letter",
+    "uz": "xat",
+    "ru": "письмо",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w093",
+    "en": "ticket",
+    "uz": "chipta",
+    "ru": "билет",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w094",
+    "en": "newspaper",
+    "uz": "gazeta",
+    "ru": "газета",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w095",
+    "en": "magazine",
+    "uz": "jurnal",
+    "ru": "журнал",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w096",
+    "en": "school",
+    "uz": "maktab",
+    "ru": "школа",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w097",
+    "en": "library",
+    "uz": "kutubxona",
+    "ru": "библиотека",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w098",
+    "en": "hospital",
+    "uz": "shifoxona",
+    "ru": "больница",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w099",
+    "en": "shop",
+    "uz": "do‘kon",
+    "ru": "магазин",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w100",
+    "en": "park",
+    "uz": "bog‘",
+    "ru": "парк",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w101",
+    "en": "museum",
+    "uz": "muzey",
+    "ru": "музей",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w102",
+    "en": "hotel",
+    "uz": "mehmonxona",
+    "ru": "гостиница",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w103",
+    "en": "station",
+    "uz": "bekat",
+    "ru": "станция",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w104",
+    "en": "airport",
+    "uz": "aeroport",
+    "ru": "аэропорт",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w105",
+    "en": "market",
+    "uz": "bozor",
+    "ru": "рынок",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w106",
+    "en": "village",
+    "uz": "qishloq",
+    "ru": "деревня",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w107",
+    "en": "city",
+    "uz": "shahar",
+    "ru": "город",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w108",
+    "en": "street",
+    "uz": "ko‘cha",
+    "ru": "улица",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w109",
+    "en": "garden",
+    "uz": "bog‘cha",
+    "ru": "садик",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w110",
+    "en": "umbrella",
+    "uz": "soyabon",
+    "ru": "зонт",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "new3",
+    "en": "journey",
+    "uz": "sayohat",
+    "ru": "путешествие",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 2
+  },
+  {
+    "id": "new9",
+    "en": "weather",
+    "uz": "ob-havo",
+    "ru": "погода",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 2
+  },
+  {
+    "id": "new10",
+    "en": "experience",
+    "uz": "tajriba",
+    "ru": "опыт",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new11",
+    "en": "knowledge",
+    "uz": "bilim",
+    "ru": "знание",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new12",
+    "en": "success",
+    "uz": "muvaffaqiyat",
+    "ru": "успех",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new13",
+    "en": "responsibility",
+    "uz": "mas’uliyat",
+    "ru": "ответственность",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new14",
+    "en": "opportunity",
+    "uz": "imkoniyat",
+    "ru": "возможность",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new15",
+    "en": "decision",
+    "uz": "qaror",
+    "ru": "решение",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new16",
+    "en": "research",
+    "uz": "tadqiqot",
+    "ru": "исследование",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new17",
+    "en": "education",
+    "uz": "ta’lim",
+    "ru": "образование",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new18",
+    "en": "environment",
+    "uz": "atrof-muhit",
+    "ru": "окружающая среда",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new19",
+    "en": "achievement",
+    "uz": "yutuq",
+    "ru": "достижение",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new20",
+    "en": "analysis",
+    "uz": "tahlil",
+    "ru": "анализ",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new21",
+    "en": "strategy",
+    "uz": "strategiya",
+    "ru": "стратегия",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new22",
+    "en": "innovation",
+    "uz": "yangilik",
+    "ru": "инновация",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new23",
+    "en": "investment",
+    "uz": "sarmoya",
+    "ru": "инвестиция",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new24",
+    "en": "development",
+    "uz": "rivojlanish",
+    "ru": "развитие",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new25",
+    "en": "negotiation",
+    "uz": "muzokara",
+    "ru": "переговоры",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new26",
+    "en": "efficiency",
+    "uz": "samaradorlik",
+    "ru": "эффективность",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new27",
+    "en": "evidence",
+    "uz": "dalil",
+    "ru": "доказательство",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new28",
+    "en": "evaluation",
+    "uz": "baholash",
+    "ru": "оценка",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new29",
+    "en": "sustainability",
+    "uz": "barqarorlik",
+    "ru": "устойчивость",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  }
+];const $=id=>document.getElementById(id);let state;try{state=JSON.parse(localStorage.getItem('ww3'))}catch{}if(!state||!Number.isInteger(state.level)||state.level<1||state.level>4)state={level:1,since:Date.now(),known:[],tests:0,best:0};Object.assign(state,{wheelDate:state.wheelDate||'',tokens:Number.isFinite(state.tokens)?state.tokens:0,xp:Number.isFinite(state.xp)?state.xp:0,inventory:state.inventory||{strength:0,double:0,life:0,totem:0,blackKit:0,whiteKit:0},battles:Number.isFinite(state.battles)?state.battles:0,wins:Number.isFinite(state.wins)?state.wins:0,theme:state.theme||{accent:'#4338ca',accent2:'#7c3aed',page:'#eef2ff',ink:'#18234b'}});for(const k of ['strength','double','life','totem','blackKit','whiteKit']) state.inventory[k]=Number.isFinite(state.inventory[k])?state.inventory[k]:0;let timer=null,sock=null,mode='',pool=[],i=0,score=0,locked=false,examMode=false;const names=['Beginner','Elementary','Intermediate','Upper Intermediate'];function applyTheme(){let t=state.theme||{};document.documentElement.style.setProperty('--accent',t.accent||'#4338ca');document.documentElement.style.setProperty('--accent2',t.accent2||'#7c3aed');document.documentElement.style.setProperty('--page',t.page||'#eef2ff');document.documentElement.style.setProperty('--ink',t.ink||'#18234b')}function save(){try{localStorage.setItem('ww3',JSON.stringify(state))}catch{}$('level').textContent=names[state.level-1]+' • '+state.known.length+' o‘rganilgan so‘z'}applyTheme();save();function shuffle(a){a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}function eligible(){return WORDS.filter(w=>w.level<=state.level)}function langs(){return $('dir').value.split(':')}function clear(){clearInterval(timer);timer=null;if(sock){let s=sock;sock=null;s.close()}}function show(t){clear();$('home').hidden=true;$('panel').hidden=false;$('title').textContent=t;$('content').replaceChildren();$('status').textContent=''}function back(){if(['quiz','online','ai'].includes(mode)&&!confirm('Mashg‘ulotdan chiqasizmi?'))return;clear();mode='';$('panel').hidden=true;$('home').hidden=false}function node(tag,text,parent=$('content')){let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}function btn(text,fn,parent){let e=node('button',text,parent);e.onclick=fn;return e}function cards(){show('Kartochkalar');mode='cards';pool=shuffle(eligible());i=0;card()}function card(){let c=$('content');c.replaceChildren();let w=pool[i],[a,b]=langs();node('small',`${i+1} / ${pool.length}`,c);let v=node('div',w[a],c);v.id='word';let answer=node('p','',c);btn('Tarjimani ko‘rish',()=>answer.textContent=w[b],c);btn('🔊 Tinglash',()=>{if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(w[a]);u.lang={en:'en-US',ru:'ru-RU',uz:'uz-UZ'}[a];speechSynthesis.speak(u)}},c);btn('Bilaman ✓',()=>{if(!state.known.includes(w.id))state.known.push(w.id);save();i=(i+1)%pool.length;card()},c);btn('← Oldingi',()=>{i=(i+pool.length-1)%pool.length;card()},c);btn('Keyingi →',()=>{i=(i+1)%pool.length;card()},c)}function dictionary(){show('So‘zlar');mode='dict';let input=node('input','');input.placeholder='Qidirish';let list=node('div','');function render(){list.replaceChildren();eligible().filter(w=>[w.en,w.uz,w.ru].some(s=>s.toLowerCase().includes(input.value.toLowerCase()))).forEach(w=>node('p',`${w.en} • ${w.uz} • ${w.ru}`,list))}input.oninput=render;render()}function quiz(isExam=false){show(isExam?'Daraja sinovi':'Taymerli test');mode='quiz';examMode=isExam;pool=shuffle(isExam?WORDS.filter(w=>w.level===state.level):eligible()).slice(0,20);i=0;score=0;question()}function question(){clearInterval(timer);let c=$('content');c.replaceChildren();$('status').textContent='';if(i>=pool.length){mode='result';state.tests++;state.best=Math.max(state.best,score);if(examMode&&score>=Math.ceil(pool.length*.8)&&state.level<4){state.level++;state.since=Date.now();node('h3','Yangi daraja ochildi!')}save();node('h2',`${score} / ${pool.length} to‘g‘ri`);btn('Bosh menyu',back);return}locked=false;let w=pool[i],[a,b]=langs();node('small',`Savol ${i+1}/${pool.length} • Ball: ${score*10}`);let t=node('p','');let bar=node('progress','');let seconds=Number($('seconds').value);bar.max=seconds;let deadline=Date.now()+seconds*1000;let v=node('div',w[a]);v.id='word';let grid=node('div','');grid.className='grid';let opts=shuffle([w[b],...shuffle([...new Set(eligible().filter(x=>x[a]!==w[a]&&x[b]!==w[b]).map(x=>x[b]))]).slice(0,3)]);function done(choice){if(locked)return;locked=true;clearInterval(timer);let ok=choice===w[b]&&Date.now()<deadline;if(ok)score++;grid.querySelectorAll('button').forEach(b=>b.disabled=true);$('status').textContent=(ok?'To‘g‘ri! ':'To‘g‘ri javob: ')+w[b];btn('Keyingi →',()=>{i++;question()})}opts.forEach(o=>btn(o,()=>done(o),grid));function tick(){let n=Math.max(0,Math.ceil((deadline-Date.now())/1000));t.textContent='⏱ '+n+' soniya';bar.value=n;if(!n)done(null)}timer=setInterval(tick,100);tick()}function exam(){show('Daraja sinovi');mode='exam';let days=Math.floor((Date.now()-state.since)/86400000);node('p',`Daraja: ${names[state.level-1]}. O‘tgan kunlar: ${days}/90. O‘tish uchun 80% to‘g‘ri javob.`);if(days>=90&&state.level<4)btn('Sinovni boshlash',()=>quiz(true));else node('p',state.level===4?'Eng yuqori daraja.':'Sinov 90 kundan keyin ochiladi.')}function results(){show('Natijalar');mode='results';node('p',`O‘rganilgan so‘zlar: ${state.known.length}`);node('p',`Testlar: ${state.tests}`);node('p',`Eng yaxshi natija: ${state.best} to‘g‘ri javob`);node('p',`XP: ${state.xp} • Token: ${state.tokens}`);node('p',`Janglar: ${state.battles} • G‘alabalar: ${state.wins}`)}
+function wallet(parent=$('content')){let w=node('div',`🪙 ${state.tokens} token  ·  ⭐ ${state.xp} XP`,parent);w.className='wallet';return w}
+function dailyWheel(){show('🎡 Kunlik mukofot barabani');mode='wheel';wallet();let today=new Date().toLocaleDateString('en-CA');let wheel=node('div','',$('content'));wheel.className='wheel';wheel.id='dailyWheelGraphic';node('span','WAR BATTLE',wheel);node('p','Har bir o‘yinchi kuniga 1 marta aylantira oladi. Mukofotlar: Qora kit 27%, Oq kit 33%, 300 token 20%, 500 token 15%, Totem 5%.');let spin=btn(state.wheelDate===today?'Bugungi aylantirish ishlatildi':'🎡 Aylantirish',()=>{if(state.wheelDate===today){$('status').textContent='Bugun barabanni aylantirib bo‘lgansiz.';return}spin.disabled=true;state.wheelDate=today;let r=Math.random()*100,prize;if(r<27){state.inventory.blackKit=(state.inventory.blackKit||0)+1;prize='🖤 Qora kit — 4/4 bronya komplekti'}else if(r<60){state.inventory.whiteKit=(state.inventory.whiteKit||0)+1;prize='🤍 Oq kit — 4/4 bronya komplekti'}else if(r<80){state.tokens+=300;prize='🪙 300 token'}else if(r<95){state.tokens+=500;prize='🪙 500 token'}else{state.inventory.totem=(state.inventory.totem||0)+1;prize='🔮 TOTEM — noyob buyum'}let extra=360+Math.floor(Math.random()*4)*360;wheel.style.transform=`rotate(${extra}deg)`;setTimeout(()=>{save();$('status').textContent='🎉 Yutuq: '+prize;node('div',prize,$('content')).className='loot-card';wallet();spin.textContent='Bugungi aylantirish ishlatildi';if(prize.startsWith('🔮')){let choice=confirm('🔮 Totem topdingiz! Uni hozir ishlatasizmi?\n\nHa — AI jangiga o‘tasiz va jangni +5 HP bilan boshlaysiz.\nYo‘q — Totem inventarda saqlanadi.');if(choice){state.inventory.totem=Math.max(0,state.inventory.totem-1);state.totemArmed=true;save();$('status').textContent='🔮 Totem jang uchun faollashtirildi! Endi AI BOT yoki Online Battle jangiga kirsangiz +5 HP qo‘shiladi.';btn('⚔️ Jang rejimini tanlash',()=>{ $('panel').hidden=true;$('home').hidden=false;mode='';},$('content'))}else $('status').textContent='Totem inventarda saqlandi. Keyinroq AI yoki Online jangida ishlatishingiz mumkin.'}},2550)},$('content'));if(state.wheelDate===today)spin.disabled=true;node('small','Ehtimolliklar jami: 100%');btn('🎒 Inventarga o‘tish',inventory)}
+function shop(){show('War Word Shop');mode='shop';wallet();node('p','Jangda ishlatish yoki keyingi g‘alaba mukofotini oshirish uchun buyumlar.');let items=[['strength','💪 Sila','Ishlatilganda raqibdan 20 HP kamaytiradi','40'],['double','✨ 2× Token','Keyingi g‘alabadagi token 2 baravar','20'],['life','❤️ Jon damlamasi','Ishlatilganda jonni 150 HP gacha to‘ldiradi','60']];items.forEach(([id,title,desc,price])=>{let card=node('div','', $('content'));card.className='shop-item';node('h3',title,card);node('p',desc,card);node('p',`Narxi: ${price} token`,card);btn('Sotib olish',()=>{if(state.tokens<Number(price)){$('status').textContent='Token yetarli emas.';return}state.tokens-=Number(price);state.inventory[id]=(state.inventory[id]||0)+1;save();shop();$('status').textContent='Xarid muvaffaqiyatli!'},card)});btn('🎒 Inventarni ko‘rish',inventory,$('content'))}function inventory(){show('🎒 Inventar');mode='inventory';wallet();let items=[['strength','💪 Sila','Ishlatilganda raqibdan 20 HP kamaytiradi'],['double','✨ 2× Token','Keyingi g‘alaba mukofoti 2 baravar'],['life','❤️ Jon damlamasi','Jonni 150 HP gacha to‘ldiradi'],['totem','🔮 Totem','Barabandan tushadigan noyob buyum'],['blackKit','🖤 Qora kit','4/4 bronya komplekti: har to‘g‘ri javobga +10 XP va keladigan zararni 5 HP ga kamaytiradi'],['whiteKit','🤍 Oq kit','4/4 bronya komplekti: keladigan zararni 5 HP ga kamaytiradi']];items.forEach(([id,label,desc])=>{let row=node('div','',$('content'));row.className='inventory-card';let info=node('div','',row);node('b',label,info);node('small',desc,info);node('b',id==='blackKit'||id==='whiteKit'?((state.inventory[id]||0)>0?'4/4 komplekt':'0/4'):'× '+(state.inventory[id]||0),row)});node('p','Qora/Oq kit va Totem faqat kunlik barabandan olinadi.');if(state.inventory.totem>0)btn('🔮 Totemni ishlatish ×'+state.inventory.totem,()=>{if(confirm('Totemni ishlatasizmi? Keyingi AI yoki Online jangida +5 HP beradi.')){state.inventory.totem--;state.totemArmed=true;save();$('status').textContent='Totem keyingi AI yoki Online jang uchun faollashtirildi.';btn('⚔️ Jang rejimini tanlash',()=>{ $('panel').hidden=true;$('home').hidden=false;mode='';},$('content'))}},$('content'));btn('🎡 Kunlik baraban',dailyWheel);btn('🛒 Magazin',shop)}
+function settings(){show('⚙️ Sozlamalar');mode='settings';node('p','Interfeys ranglarini o‘zingizga moslang. Tanlovlar ushbu brauzerda saqlanadi.');let t=state.theme;let presets=[['🌌 Binafsha','#4338ca','#7c3aed','#eef2ff','#18234b'],['🌊 Okean','#0369a1','#0891b2','#ecfeff','#082f49'],['🌲 Yashil','#15803d','#65a30d','#f0fdf4','#14532d'],['🌅 Olov','#c2410c','#e11d48','#fff7ed','#431407'],['🌑 Tungi','#334155','#64748b','#0f172a','#f8fafc']];let wrap=node('div','',$('content'));wrap.className='settings-row';node('b','Tayyor dizaynlar',wrap);let sw=node('div','',wrap);sw.className='swatches';presets.forEach(([name,a,b,bg,ink])=>{let x=btn('',()=>{state.theme={accent:a,accent2:b,page:bg,ink};save();applyTheme();settings()},sw);x.title=name;x.style.background=`linear-gradient(135deg,${a},${b})`});presets.forEach(([name],i)=>node('small',name+(i===presets.length-1?'':'  •  '),wrap));[['accent','Asosiy rang'],['accent2','Ikkinchi rang'],['page','Sahifa foni'],['ink','Matn rangi']].forEach(([key,label])=>{let row=node('div','',$('content'));row.className='settings-row';let l=node('label',label,row);let input=document.createElement('input');input.type='color';input.value=t[key]||'#4338ca';input.oninput=()=>{state.theme[key]=input.value;save();applyTheme()};row.append(input)});btn('Standart ranglarga qaytarish',()=>{state.theme={accent:'#4338ca',accent2:'#7c3aed',page:'#eef2ff',ink:'#18234b'};save();applyTheme();settings()})}
+function battleItemBar(parent,healFn){let bar=node('div','',parent);bar.className='battle-items';if(state.inventory.life>0)btn('❤️ Jon damlamasi ×'+state.inventory.life,healFn,bar);if(state.inventory.double>0)btn('✨ 2× Token ×'+state.inventory.double,()=>{state.inventory.double--;state.doubleArmed=true;save();bar.querySelectorAll('button')[1]?.remove();$('status').textContent='2× Token keyingi g‘alaba uchun faollashtirildi!'},bar);if(state.inventory.strength>0)btn('💪 Sila ×'+state.inventory.strength,()=>{state.inventory.strength--;bot.hp=Math.max(0,bot.hp-20);save();$('status').textContent='💪 Sila ishlatildi: raqibdan 20 HP ketdi!';aiRoundRenderHud();bar.querySelectorAll('button').forEach(b=>{if(b.textContent.startsWith('💪'))b.remove()})},bar);return bar}
+let bot={hp:100,playerHp:100,answered:false,botAnswered:false,step:0,total:12,score:0,botScore:0,difficulty:'normal',usedHeal:false};
+function aiBattle(){show('🤖 AI BOT — Battle Arena');mode='ai-setup';let banner=node('div','',$('content'));banner.className='bot-banner';node('div','🤖',banner).className='bot-avatar';let btxt=node('div','',banner);node('b','AI raqib bilan jang',btxt);node('p','Bot javob beradi, xato ham qiladi va vaziyatga qarab tezligini o‘zgartiradi.',btxt);node('p','Qiyinlik darajasini tanlang:');let sel=node('select','');[['easy','🟢 Beginner'],['normal','🔵 Normal'],['hard','🟣 Advanced'],['expert','🔴 Expert'],['master','👑 Master AI']].forEach(([v,l])=>{let o=document.createElement('option');o.value=v;o.textContent=l;sel.append(o)});$('content').append(sel);let nm=node('input','');nm.placeholder='Sizning jangchi nomingiz';btn('⚔️ Jangni boshlash',()=>{bot.difficulty=sel.value;bot.name=nm.value.trim()||'Siz';startAIBattle()},$('content'));}
+function startAIBattle(){mode='ai';bot.pauseUntil=0;bot.hp=100;bot.maxHp=100;bot.playerHp=state.totemArmed?105:100;state.totemArmed=false;bot.step=0;bot.score=0;bot.botScore=0;bot.usedHeal=false;bot.total=12;aiRound()}
+function aiRound(){clearInterval(timer);let c=$('content');c.replaceChildren();if(bot.step>=bot.total||bot.hp<=0||bot.playerHp<=0){return endAIBattle()}let [a,b]=langs();let w=shuffle(eligible().filter(x=>x[a]&&x[b]))[0];let opts=shuffle([w[b],...shuffle([...new Set(eligible().filter(x=>x[a]!==w[a]&&x[b]!==w[b]).map(x=>x[b]))]).slice(0,3)]);bot.answered=false;bot.botAnswered=false;let hud=node('div','',c);hud.className='battle-hud';let arena=node('div','',c);arena.className='arena3d';node('div','🧙‍♂️',arena).className='fighter3d player';node('div','⚔️',arena);node('div','🤖',arena).className='fighter3d enemy';function fighter(name,hp,you){let f=node('div','',hud);f.className='fighter';node('b',name+(you?' (Siz)':''),f);let lab=node('div',`${hp} / ${you?bot.maxHp:100} ❤️`,f);lab.className='hp-label';let bar=node('div','',f);bar.className='hp';let fill=node('i','',bar);fill.style.width=hp+'%';if(hp<=30)fill.style.background='#dc2626';return {f,lab,fill}}let me=fighter(bot.name,bot.playerHp,true),enemy=fighter('🤖 AI BOT',bot.hp,false);battleItemBar(c,()=>{if(state.inventory.life<=0||bot.playerHp>=100)return;state.inventory.life--;bot.maxHp=150;bot.playerHp=150;save();aiRoundRenderHud();$('status').textContent='❤️ Jon damlamasi ichildi: 150 HP!'});function aiRoundRenderHud(){me.lab.textContent=bot.playerHp+' / '+bot.maxHp+' ❤️';me.fill.style.width=bot.playerHp+'%';enemy.lab.textContent=bot.hp+' / 100 ❤️';enemy.fill.style.width=bot.hp+'%'}node('small',`Jang ${bot.step+1}/${bot.total} • Siz: ${bot.score} ball • Bot: ${bot.botScore} ball`,c);let q=node('h2',w[a],c);q.id='word';let g=node('div','',c);g.className='grid';let seconds=Number($('seconds').value),deadline=Date.now()+seconds*1000,t=node('p','',c);let diff={easy:{chance:.48,min:1700,max:3200},normal:{chance:.68,min:1100,max:2500},hard:{chance:.82,min:800,max:1900},expert:{chance:.92,min:500,max:1400},master:{chance:.98,min:300,max:950}}[bot.difficulty];let botCorrect=Math.random()<diff.chance;let botDelay=diff.min+Math.random()*(diff.max-diff.min);let botTimer=setTimeout(()=>{if(mode!=='ai'||bot.botAnswered)return;bot.botAnswered=true;if(botCorrect){bot.botScore+=10;bot.playerHp=Math.max(0,bot.playerHp-(state.inventory.blackKit>0||state.inventory.whiteKit>0?5:10));me.f.classList.add('hit');setTimeout(()=>me.f.classList.remove('hit'),350)}else $('status').textContent='AI BOT xato javob berdi!';if(bot.hp>0&&bot.hp<=35&&!bot.usedHeal&&['hard','expert','master'].includes(bot.difficulty)){bot.hp=Math.min(100,bot.hp+25);bot.usedHeal=true;$('status').textContent='🤖 AI BOT jang paytida jon damlamasini ishlatdi (+25 HP)!'}aiRoundRenderHud();if(bot.playerHp<=0||bot.answered)resolveRound()},Math.min(botDelay,seconds*1000));function finishPlayer(choice){if(bot.answered)return;bot.answered=true;let ok=choice===w[b]&&Date.now()<deadline;if(ok){bot.score+=10;bot.hp=Math.max(0,bot.hp-10);enemy.f.classList.add('hit');setTimeout(()=>enemy.f.classList.remove('hit'),350)}if(!ok){bot.pauseUntil=Date.now()+3000;state.xp=Math.max(0,state.xp-5);save();$('status').textContent='Noto‘g‘ri! -5 XP. 3 soniya kuting. To‘g‘ri javob: '+w[b];g.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>{if(mode==='ai'&&(bot.botAnswered||bot.hp<=0))resolveRound()},3000)}else $('status').textContent='To‘g‘ri! Botdan 10 jon ketdi.';g.querySelectorAll('button').forEach(x=>x.disabled=true);aiRoundRenderHud();if(ok&&(bot.botAnswered||bot.hp<=0))resolveRound()}opts.forEach(o=>btn(o,()=>finishPlayer(o),g));function resolveRound(){if(bot.pauseUntil&&Date.now()<bot.pauseUntil){setTimeout(resolveRound,bot.pauseUntil-Date.now());return}clearTimeout(botTimer);clearInterval(timer);if(bot.hp<=0||bot.playerHp<=0){bot.step=bot.total;return endAIBattle()}bot.step++;setTimeout(()=>{if(mode==='ai')aiRound()},950)}timer=setInterval(()=>{let n=Math.max(0,Math.ceil((deadline-Date.now())/1000));t.textContent='⏱ '+n+' soniya';if(!n){clearInterval(timer);if(!bot.answered)finishPlayer(null);if(!bot.botAnswered){clearTimeout(botTimer);bot.botAnswered=true;if(botCorrect){bot.playerHp=Math.max(0,bot.playerHp-(state.inventory.blackKit>0||state.inventory.whiteKit>0?5:10));aiRoundRenderHud()} }if(bot.botAnswered&&bot.answered)resolveRound()}},100)}
+function endAIBattle(){clearInterval(timer);mode='ai-result';let won=bot.hp<=0||(bot.playerHp>0&&bot.hp>bot.playerHp);let c=$('content');c.replaceChildren();node('h2',won?'🏆 AI BOT ustidan g‘alaba!':'🤖 AI BOT g‘olib bo‘ldi',c);node('p',`Siz: ${bot.playerHp} HP • Bot: ${bot.hp} HP`,c);node('p',`Natija: ${bot.score} — ${bot.botScore}`,c);if(won){let reward=state.doubleArmed?40:20;state.doubleArmed=false;state.tokens+=reward;state.xp+=30;state.wins++;node('h3',`+${reward} token • +30 XP`,c)}else{state.doubleArmed=false;node('p','Keyingi safar yana urinib ko‘ring!',c)}state.battles++;if(state.battles%5===0){let r=Math.random()*100;if(r<60){state.inventory.double++;node('p','🎁 Sovg‘a: 2× Token',c)}else if(r<85){state.inventory.strength++;node('p','🎁 Sovg‘a: Sila (inventarga qo‘shildi)',c)}else if(r<92.5){state.inventory.life++;node('p','🎁 Sovg‘a: Jon damlamasi',c)}else{state.tokens+=250;node('p','🎁 JEKPOT: +250 token',c)}}save();wallet(c);btn('Yana jang',aiBattle,c);btn('Bosh menyu',back,c)}
+function onlineItemRefresh(){}function online(){show('Online multiplayer');mode='online';if(location.protocol==='file:'){node('p','Online jang uchun serverni ishga tushiring: npm install va npm start.');return}let name=node('input','');name.placeholder='O‘yinchi nomi';let code=node('input','');code.placeholder='Xona kodi (do‘stingiz bilan bir xil)';let dir=node('select','');dir.innerHTML=$('dir').innerHTML;dir.value=$('dir').value;btn('Xonaga kirish',()=>{if(sock)return;let s=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);sock=s;s.onopen=()=>s.send(JSON.stringify({type:'join',name:name.value,code:code.value,dir:dir.value,seconds:Number($('seconds').value)}));s.onclose=()=>{if(sock===s){sock=null;clearInterval(timer);$('status').textContent='Aloqa uzildi. Orqaga qayting.'}};s.onmessage=e=>{if(sock!==s)return;let m=JSON.parse(e.data),c=$('content');if(m.type==='error'){$('status').textContent=m.text;s.close()}if(m.type==='lobby'){c.replaceChildren();node('p','Xonadagi jangchilar:',c);m.names.forEach(n=>node('p','⚔️ '+n,c));if(m.host&&m.names.length>=2)btn('Jangni boshlash',()=>s.send(JSON.stringify({type:'start'})),c);$('status').textContent='Kamida 2, ko‘pi bilan 8 o‘yinchi.'+(state.totemArmed?' 🔮 Totem jangga tayyor: jang boshlangach uni ishlatishingiz mumkin.':'')}if(m.type==='battle_state'){let hud=c.querySelector('.battle-hud');if(!hud){hud=node('div','',c);hud.className='battle-hud'}hud.replaceChildren();m.players.forEach(p=>{let f=node('div','',hud);f.className='fighter'+(p.hit?' hit':'');node('b',p.name+(p.you?' (Siz)':''),f);node('div',`${p.hp} / ${p.maxHp||100} ❤️`,f);let bar=node('div','',f);bar.className='hp';let fill=node('i','',bar);fill.style.width=Math.max(0,p.hp)+'%';if(p.hp<=30)fill.style.background='#dc2626';if(p.you&&state.inventory.life>0&&p.hp<100){let heal=btn('❤️ +50 jon ×'+state.inventory.life,()=>{heal.disabled=true;s.send(JSON.stringify({type:'use_life'}))},f)}if(p.you&&state.inventory.strength>0){btn('💪 Sila ×'+state.inventory.strength,()=>{state.inventory.strength--;state.xp+=20;save();$('status').textContent='Sila ishlatildi: +20 XP'},f)}if(p.you&&state.inventory.double>0){btn('✨ 2× Token ×'+state.inventory.double,()=>{state.inventory.double--;state.doubleArmed=true;save();$('status').textContent='2× Token keyingi g‘alaba uchun faollashtirildi'},f)}if(p.you&&state.totemArmed){btn('🔮 Totemni ishlatish (+5 HP)',()=>{s.send(JSON.stringify({type:'use_totem'}))},f)}})}if(m.type==='question'){clearInterval(timer);let hud=c.querySelector('.battle-hud');c.replaceChildren();if(hud)c.append(hud);$('status').textContent='';node('small',`Savol ${m.step+1}/${m.total} • To‘g‘ri javob raqib(lar)dan 10 jon oladi`,c);let t=node('p','',c);node('h2',m.q,c);let g=node('div','',c);g.className='grid';m.opts.forEach(o=>btn(o,()=>{g.querySelectorAll('button').forEach(b=>b.disabled=true);s.send(JSON.stringify({type:'answer',step:m.step,choice:o}))},g));let deadline=Date.now()+m.seconds*1000;timer=setInterval(()=>{let n=Math.max(0,Math.ceil((deadline-Date.now())/1000));t.textContent='⏱ '+n+' soniya';if(!n){clearInterval(timer);g.querySelectorAll('button').forEach(b=>b.disabled=true)}},100)}if(m.type==='totem_used'){state.totemArmed=false;save();$('status').textContent='🔮 Totem ishlatildi! Joningiz +5 HP oshdi: '+m.hp+'/105 ❤️'}if(m.type==='life_used'){state.inventory.life=Math.max(0,state.inventory.life-1);save();$('status').textContent='Jon tiklandi: '+m.hp+'/150 ❤️'}if(m.type==='accepted')$('status').textContent='Javob qabul qilindi. Ball: '+m.score;if(m.type==='feedback'){$('status').textContent=(m.correct?'To‘g‘ri javob: ':'Vaqt tugadi. Javob: ')+m.correct;c.querySelectorAll('.grid button').forEach(b=>b.disabled=true)}if(m.type==='end'){clearInterval(timer);c.replaceChildren();mode='result';state.battles++;let won=!!m.winner;if(won){state.wins++;let reward=Math.random()<.1?30:20;if(state.doubleArmed){reward*=2;state.doubleArmed=false}else if(state.inventory.double>0){reward*=2;state.inventory.double--}state.tokens+=reward;node('h2',`🏆 G‘alaba! +${reward} token`,c)}else node('h2','Jang yakunlandi',c);if(state.battles%5===0){let roll=Math.random()*100;if(roll<60){state.inventory.double++;node('p','🎁 Tasodifiy sovg‘a: 2× Token!',c)}else if(roll<85){state.inventory.strength++;node('p','🎁 Tasodifiy sovg‘a: Sila inventarga qo‘shildi!',c)}else if(roll<92.5){state.inventory.life++;node('p','🎁 Tasodifiy sovg‘a: Jon damlamasi!',c)}else{state.tokens+=250;node('p','🎁 JEKPOT: +250 token!',c)}}save();wallet(c);m.ranking.forEach((p,j)=>node('p',`${j+1}. ${p.name} — ${p.score} ball`,c));sock=null;s.close();btn('Bosh menyu',back,c)}}})}</script></html>

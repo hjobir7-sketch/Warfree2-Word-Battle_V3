@@ -1,0 +1,16 @@
+War Word Battle V3 - Daily Wheel & Armor Update
+
+Added:
+- Daily wheel: one spin per local calendar day per browser profile.
+- Wheel odds: Black armor 27%, White armor 33%, 300 tokens 20%, 500 tokens 15%, Totem 5% (total 100%).
+- Black and White armor sets are awarded as complete 4/4 sets and are only available from the wheel, not the shop.
+- Either complete armor set reduces incoming AI damage from 10 HP to 5 HP. Black armor also grants +10 XP for each correct answer in AI battle.
+- Strength potion now deals 20 HP damage to the AI opponent when used in AI battle.
+- Wrong player answer costs 5 XP and pauses the next round for 3 seconds.
+- Added animated 3D-styled 1v1 fighter arena visuals in AI battle.
+
+Run:
+  npm install
+  npm start
+
+Note: Wheel cooldown and player inventory are currently stored in browser localStorage. For true per-account daily limits and secure shared inventories, authentication and a server-side database are required.

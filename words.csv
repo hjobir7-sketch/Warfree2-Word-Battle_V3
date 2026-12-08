@@ -1,0 +1,133 @@
+﻿id,en,uz,ru,kind,topic,level
+w001,book,kitob,книга,word,Uy va maktab,1
+w002,pen,ruchka,ручка,word,Uy va maktab,1
+w003,pencil,qalam,карандаш,word,Uy va maktab,1
+w004,notebook,daftar,тетрадь,word,Uy va maktab,1
+w005,bag,sumka,сумка,word,Uy va maktab,1
+w006,table,stol,стол,word,Uy va maktab,1
+w007,chair,stul,стул,word,Uy va maktab,1
+w008,door,eshik,дверь,word,Uy va maktab,1
+w009,window,deraza,окно,word,Uy va maktab,1
+w010,house,uy,дом,word,Uy va maktab,1
+w011,room,xona,комната,word,Uy va maktab,1
+w012,bed,karavot,кровать,word,Uy va maktab,1
+w013,blanket,adyol,одеяло,word,Uy va maktab,1
+w014,pillow,yostiq,подушка,word,Uy va maktab,1
+w015,cup,piyola,чашка,word,Uy va maktab,1
+w016,plate,likopcha,тарелка,word,Uy va maktab,1
+w017,spoon,qoshiq,ложка,word,Oziq-ovqat,1
+w018,fork,sanchqi,вилка,word,Oziq-ovqat,1
+w019,knife,pichoq,нож,word,Oziq-ovqat,1
+w020,bottle,shisha idish,бутылка,word,Oziq-ovqat,1
+w021,apple,olma,яблоко,word,Oziq-ovqat,1
+w022,pear,nok,груша,word,Oziq-ovqat,1
+w023,banana,banan,банан,word,Oziq-ovqat,1
+w024,orange,apelsin,апельсин,word,Oziq-ovqat,1
+w025,peach,shaftoli,персик,word,Oziq-ovqat,1
+w026,lemon,limon,лимон,word,Oziq-ovqat,1
+w027,carrot,sabzi,морковь,word,Oziq-ovqat,1
+w028,potato,kartoshka,картофель,word,Oziq-ovqat,1
+w029,tomato,pomidor,помидор,word,Oziq-ovqat,1
+w030,cucumber,bodring,огурец,word,Oziq-ovqat,1
+w031,onion,piyoz,лук,word,Oziq-ovqat,1
+w032,egg,tuxum,яйцо,word,Oziq-ovqat,1
+w033,cake,tort,торт,word,Hayvonlar va tabiat,1
+w034,sandwich,sendvich,бутерброд,word,Hayvonlar va tabiat,1
+w035,cat,mushuk,кошка,word,Hayvonlar va tabiat,1
+w036,dog,it,собака,word,Hayvonlar va tabiat,1
+w037,horse,ot,лошадь,word,Hayvonlar va tabiat,1
+w038,cow,sigir,корова,word,Hayvonlar va tabiat,1
+w039,sheep,qo‘y,овца,word,Hayvonlar va tabiat,1
+w040,goat,echki,коза,word,Hayvonlar va tabiat,1
+w041,rabbit,quyon,кролик,word,Hayvonlar va tabiat,1
+w042,bird,qush,птица,word,Hayvonlar va tabiat,1
+w043,duck,o‘rdak,утка,word,Hayvonlar va tabiat,1
+w044,chicken,tovuq,курица,word,Hayvonlar va tabiat,1
+w045,fish,baliq,рыба,word,Hayvonlar va tabiat,1
+w046,tree,daraxt,дерево,word,Hayvonlar va tabiat,1
+w047,flower,gul,цветок,word,Hayvonlar va tabiat,1
+w048,leaf,barg,лист,word,Hayvonlar va tabiat,1
+w049,stone,tosh,камень,word,Transport,1
+w050,mountain,tog‘,гора,word,Transport,1
+w051,river,daryo,река,word,Transport,1
+w052,lake,ko‘l,озеро,word,Transport,1
+w053,bridge,ko‘prik,мост,word,Transport,1
+w054,road,yo‘l,дорога,word,Transport,1
+w055,car,avtomobil,автомобиль,word,Transport,1
+w056,bus,avtobus,автобус,word,Transport,1
+w057,train,poyezd,поезд,word,Transport,1
+w058,bicycle,velosiped,велосипед,word,Transport,1
+w059,plane,samolyot,самолёт,word,Transport,1
+w060,boat,qayiq,лодка,word,Transport,1
+w061,shirt,ko‘ylak,рубашка,word,Transport,1
+w062,jacket,kurtka,куртка,word,Transport,1
+w063,coat,palto,пальто,word,Transport,1
+w064,hat,bosh kiyim,шапка,word,Transport,1
+w065,scarf,sharf,шарф,word,Kiyim va texnika,1
+w066,shoe,poyabzal,туфля,word,Kiyim va texnika,1
+w067,sock,paypoq,носок,word,Kiyim va texnika,1
+w068,belt,kamar,ремень,word,Kiyim va texnika,1
+w069,watch,qo‘l soati,наручные часы,word,Kiyim va texnika,1
+w070,phone,telefon,телефон,word,Kiyim va texnika,1
+w071,computer,kompyuter,компьютер,word,Kiyim va texnika,1
+w072,keyboard,klaviatura,клавиатура,word,Kiyim va texnika,1
+w073,screen,ekran,экран,word,Kiyim va texnika,1
+w074,camera,kamera,камера,word,Kiyim va texnika,1
+w075,radio,radio,радио,word,Kiyim va texnika,1
+w076,lamp,chiroq,лампа,word,Kiyim va texnika,1
+w077,clock,soat,часы,word,Kiyim va texnika,1
+w078,mirror,ko‘zgu,зеркало,word,Kiyim va texnika,1
+w079,brush,cho‘tka,щётка,word,Kiyim va texnika,1
+w080,comb,taroq,расчёска,word,Kiyim va texnika,1
+w081,towel,sochiq,полотенце,word,Buyumlar,1
+w082,key,kalit,ключ,word,Buyumlar,1
+w083,lock,qulf,замок,word,Buyumlar,1
+w084,box,quti,коробка,word,Buyumlar,1
+w085,basket,savat,корзина,word,Buyumlar,1
+w086,ball,to‘p,мяч,word,Buyumlar,1
+w087,racket,raketka,ракетка,word,Buyumlar,1
+w088,toy,o‘yinchoq,игрушка,word,Buyumlar,1
+w089,doll,qo‘g‘irchoq,кукла,word,Buyumlar,1
+w090,picture,rasm,картинка,word,Buyumlar,1
+w091,map,xarita,карта,word,Buyumlar,1
+w092,letter,xat,письмо,word,Buyumlar,1
+w093,ticket,chipta,билет,word,Buyumlar,1
+w094,newspaper,gazeta,газета,word,Buyumlar,1
+w095,magazine,jurnal,журнал,word,Buyumlar,1
+w096,school,maktab,школа,word,Buyumlar,1
+w097,library,kutubxona,библиотека,word,Shahar,1
+w098,hospital,shifoxona,больница,word,Shahar,1
+w099,shop,do‘kon,магазин,word,Shahar,1
+w100,park,bog‘,парк,word,Shahar,1
+w101,museum,muzey,музей,word,Shahar,1
+w102,hotel,mehmonxona,гостиница,word,Shahar,1
+w103,station,bekat,станция,word,Shahar,1
+w104,airport,aeroport,аэропорт,word,Shahar,1
+w105,market,bozor,рынок,word,Shahar,1
+w106,village,qishloq,деревня,word,Shahar,1
+w107,city,shahar,город,word,Shahar,1
+w108,street,ko‘cha,улица,word,Shahar,1
+w109,garden,bog‘cha,садик,word,Shahar,1
+w110,umbrella,soyabon,зонт,word,Shahar,1
+new3,journey,sayohat,путешествие,word,Yangi so‘zlar,2
+new9,weather,ob-havo,погода,word,Yangi so‘zlar,2
+new10,experience,tajriba,опыт,word,Yangi so‘zlar,3
+new11,knowledge,bilim,знание,word,Yangi so‘zlar,3
+new12,success,muvaffaqiyat,успех,word,Yangi so‘zlar,3
+new13,responsibility,mas’uliyat,ответственность,word,Yangi so‘zlar,3
+new14,opportunity,imkoniyat,возможность,word,Yangi so‘zlar,3
+new15,decision,qaror,решение,word,Yangi so‘zlar,3
+new16,research,tadqiqot,исследование,word,Yangi so‘zlar,3
+new17,education,ta’lim,образование,word,Yangi so‘zlar,3
+new18,environment,atrof-muhit,окружающая среда,word,Yangi so‘zlar,3
+new19,achievement,yutuq,достижение,word,Yangi so‘zlar,3
+new20,analysis,tahlil,анализ,word,Yangi so‘zlar,4
+new21,strategy,strategiya,стратегия,word,Yangi so‘zlar,4
+new22,innovation,yangilik,инновация,word,Yangi so‘zlar,4
+new23,investment,sarmoya,инвестиция,word,Yangi so‘zlar,4
+new24,development,rivojlanish,развитие,word,Yangi so‘zlar,4
+new25,negotiation,muzokara,переговоры,word,Yangi so‘zlar,4
+new26,efficiency,samaradorlik,эффективность,word,Yangi so‘zlar,4
+new27,evidence,dalil,доказательство,word,Yangi so‘zlar,4
+new28,evaluation,baholash,оценка,word,Yangi so‘zlar,4
+new29,sustainability,barqarorlik,устойчивость,word,Yangi so‘zlar,4

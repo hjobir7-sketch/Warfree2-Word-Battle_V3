@@ -1,0 +1,1190 @@
+[
+  {
+    "id": "w001",
+    "en": "book",
+    "uz": "kitob",
+    "ru": "книга",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w002",
+    "en": "pen",
+    "uz": "ruchka",
+    "ru": "ручка",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w003",
+    "en": "pencil",
+    "uz": "qalam",
+    "ru": "карандаш",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w004",
+    "en": "notebook",
+    "uz": "daftar",
+    "ru": "тетрадь",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w005",
+    "en": "bag",
+    "uz": "sumka",
+    "ru": "сумка",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w006",
+    "en": "table",
+    "uz": "stol",
+    "ru": "стол",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w007",
+    "en": "chair",
+    "uz": "stul",
+    "ru": "стул",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w008",
+    "en": "door",
+    "uz": "eshik",
+    "ru": "дверь",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w009",
+    "en": "window",
+    "uz": "deraza",
+    "ru": "окно",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w010",
+    "en": "house",
+    "uz": "uy",
+    "ru": "дом",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w011",
+    "en": "room",
+    "uz": "xona",
+    "ru": "комната",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w012",
+    "en": "bed",
+    "uz": "karavot",
+    "ru": "кровать",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w013",
+    "en": "blanket",
+    "uz": "adyol",
+    "ru": "одеяло",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w014",
+    "en": "pillow",
+    "uz": "yostiq",
+    "ru": "подушка",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w015",
+    "en": "cup",
+    "uz": "piyola",
+    "ru": "чашка",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w016",
+    "en": "plate",
+    "uz": "likopcha",
+    "ru": "тарелка",
+    "kind": "word",
+    "topic": "Uy va maktab",
+    "level": 1
+  },
+  {
+    "id": "w017",
+    "en": "spoon",
+    "uz": "qoshiq",
+    "ru": "ложка",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w018",
+    "en": "fork",
+    "uz": "sanchqi",
+    "ru": "вилка",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w019",
+    "en": "knife",
+    "uz": "pichoq",
+    "ru": "нож",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w020",
+    "en": "bottle",
+    "uz": "shisha idish",
+    "ru": "бутылка",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w021",
+    "en": "apple",
+    "uz": "olma",
+    "ru": "яблоко",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w022",
+    "en": "pear",
+    "uz": "nok",
+    "ru": "груша",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w023",
+    "en": "banana",
+    "uz": "banan",
+    "ru": "банан",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w024",
+    "en": "orange",
+    "uz": "apelsin",
+    "ru": "апельсин",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w025",
+    "en": "peach",
+    "uz": "shaftoli",
+    "ru": "персик",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w026",
+    "en": "lemon",
+    "uz": "limon",
+    "ru": "лимон",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w027",
+    "en": "carrot",
+    "uz": "sabzi",
+    "ru": "морковь",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w028",
+    "en": "potato",
+    "uz": "kartoshka",
+    "ru": "картофель",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w029",
+    "en": "tomato",
+    "uz": "pomidor",
+    "ru": "помидор",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w030",
+    "en": "cucumber",
+    "uz": "bodring",
+    "ru": "огурец",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w031",
+    "en": "onion",
+    "uz": "piyoz",
+    "ru": "лук",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w032",
+    "en": "egg",
+    "uz": "tuxum",
+    "ru": "яйцо",
+    "kind": "word",
+    "topic": "Oziq-ovqat",
+    "level": 1
+  },
+  {
+    "id": "w033",
+    "en": "cake",
+    "uz": "tort",
+    "ru": "торт",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w034",
+    "en": "sandwich",
+    "uz": "sendvich",
+    "ru": "бутерброд",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w035",
+    "en": "cat",
+    "uz": "mushuk",
+    "ru": "кошка",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w036",
+    "en": "dog",
+    "uz": "it",
+    "ru": "собака",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w037",
+    "en": "horse",
+    "uz": "ot",
+    "ru": "лошадь",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w038",
+    "en": "cow",
+    "uz": "sigir",
+    "ru": "корова",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w039",
+    "en": "sheep",
+    "uz": "qo‘y",
+    "ru": "овца",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w040",
+    "en": "goat",
+    "uz": "echki",
+    "ru": "коза",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w041",
+    "en": "rabbit",
+    "uz": "quyon",
+    "ru": "кролик",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w042",
+    "en": "bird",
+    "uz": "qush",
+    "ru": "птица",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w043",
+    "en": "duck",
+    "uz": "o‘rdak",
+    "ru": "утка",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w044",
+    "en": "chicken",
+    "uz": "tovuq",
+    "ru": "курица",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w045",
+    "en": "fish",
+    "uz": "baliq",
+    "ru": "рыба",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w046",
+    "en": "tree",
+    "uz": "daraxt",
+    "ru": "дерево",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w047",
+    "en": "flower",
+    "uz": "gul",
+    "ru": "цветок",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w048",
+    "en": "leaf",
+    "uz": "barg",
+    "ru": "лист",
+    "kind": "word",
+    "topic": "Hayvonlar va tabiat",
+    "level": 1
+  },
+  {
+    "id": "w049",
+    "en": "stone",
+    "uz": "tosh",
+    "ru": "камень",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w050",
+    "en": "mountain",
+    "uz": "tog‘",
+    "ru": "гора",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w051",
+    "en": "river",
+    "uz": "daryo",
+    "ru": "река",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w052",
+    "en": "lake",
+    "uz": "ko‘l",
+    "ru": "озеро",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w053",
+    "en": "bridge",
+    "uz": "ko‘prik",
+    "ru": "мост",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w054",
+    "en": "road",
+    "uz": "yo‘l",
+    "ru": "дорога",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w055",
+    "en": "car",
+    "uz": "avtomobil",
+    "ru": "автомобиль",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w056",
+    "en": "bus",
+    "uz": "avtobus",
+    "ru": "автобус",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w057",
+    "en": "train",
+    "uz": "poyezd",
+    "ru": "поезд",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w058",
+    "en": "bicycle",
+    "uz": "velosiped",
+    "ru": "велосипед",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w059",
+    "en": "plane",
+    "uz": "samolyot",
+    "ru": "самолёт",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w060",
+    "en": "boat",
+    "uz": "qayiq",
+    "ru": "лодка",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w061",
+    "en": "shirt",
+    "uz": "ko‘ylak",
+    "ru": "рубашка",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w062",
+    "en": "jacket",
+    "uz": "kurtka",
+    "ru": "куртка",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w063",
+    "en": "coat",
+    "uz": "palto",
+    "ru": "пальто",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w064",
+    "en": "hat",
+    "uz": "bosh kiyim",
+    "ru": "шапка",
+    "kind": "word",
+    "topic": "Transport",
+    "level": 1
+  },
+  {
+    "id": "w065",
+    "en": "scarf",
+    "uz": "sharf",
+    "ru": "шарф",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w066",
+    "en": "shoe",
+    "uz": "poyabzal",
+    "ru": "туфля",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w067",
+    "en": "sock",
+    "uz": "paypoq",
+    "ru": "носок",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w068",
+    "en": "belt",
+    "uz": "kamar",
+    "ru": "ремень",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w069",
+    "en": "watch",
+    "uz": "qo‘l soati",
+    "ru": "наручные часы",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w070",
+    "en": "phone",
+    "uz": "telefon",
+    "ru": "телефон",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w071",
+    "en": "computer",
+    "uz": "kompyuter",
+    "ru": "компьютер",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w072",
+    "en": "keyboard",
+    "uz": "klaviatura",
+    "ru": "клавиатура",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w073",
+    "en": "screen",
+    "uz": "ekran",
+    "ru": "экран",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w074",
+    "en": "camera",
+    "uz": "kamera",
+    "ru": "камера",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w075",
+    "en": "radio",
+    "uz": "radio",
+    "ru": "радио",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w076",
+    "en": "lamp",
+    "uz": "chiroq",
+    "ru": "лампа",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w077",
+    "en": "clock",
+    "uz": "soat",
+    "ru": "часы",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w078",
+    "en": "mirror",
+    "uz": "ko‘zgu",
+    "ru": "зеркало",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w079",
+    "en": "brush",
+    "uz": "cho‘tka",
+    "ru": "щётка",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w080",
+    "en": "comb",
+    "uz": "taroq",
+    "ru": "расчёска",
+    "kind": "word",
+    "topic": "Kiyim va texnika",
+    "level": 1
+  },
+  {
+    "id": "w081",
+    "en": "towel",
+    "uz": "sochiq",
+    "ru": "полотенце",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w082",
+    "en": "key",
+    "uz": "kalit",
+    "ru": "ключ",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w083",
+    "en": "lock",
+    "uz": "qulf",
+    "ru": "замок",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w084",
+    "en": "box",
+    "uz": "quti",
+    "ru": "коробка",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w085",
+    "en": "basket",
+    "uz": "savat",
+    "ru": "корзина",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w086",
+    "en": "ball",
+    "uz": "to‘p",
+    "ru": "мяч",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w087",
+    "en": "racket",
+    "uz": "raketka",
+    "ru": "ракетка",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w088",
+    "en": "toy",
+    "uz": "o‘yinchoq",
+    "ru": "игрушка",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w089",
+    "en": "doll",
+    "uz": "qo‘g‘irchoq",
+    "ru": "кукла",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w090",
+    "en": "picture",
+    "uz": "rasm",
+    "ru": "картинка",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w091",
+    "en": "map",
+    "uz": "xarita",
+    "ru": "карта",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w092",
+    "en": "letter",
+    "uz": "xat",
+    "ru": "письмо",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w093",
+    "en": "ticket",
+    "uz": "chipta",
+    "ru": "билет",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w094",
+    "en": "newspaper",
+    "uz": "gazeta",
+    "ru": "газета",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w095",
+    "en": "magazine",
+    "uz": "jurnal",
+    "ru": "журнал",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w096",
+    "en": "school",
+    "uz": "maktab",
+    "ru": "школа",
+    "kind": "word",
+    "topic": "Buyumlar",
+    "level": 1
+  },
+  {
+    "id": "w097",
+    "en": "library",
+    "uz": "kutubxona",
+    "ru": "библиотека",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w098",
+    "en": "hospital",
+    "uz": "shifoxona",
+    "ru": "больница",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w099",
+    "en": "shop",
+    "uz": "do‘kon",
+    "ru": "магазин",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w100",
+    "en": "park",
+    "uz": "bog‘",
+    "ru": "парк",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w101",
+    "en": "museum",
+    "uz": "muzey",
+    "ru": "музей",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w102",
+    "en": "hotel",
+    "uz": "mehmonxona",
+    "ru": "гостиница",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w103",
+    "en": "station",
+    "uz": "bekat",
+    "ru": "станция",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w104",
+    "en": "airport",
+    "uz": "aeroport",
+    "ru": "аэропорт",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w105",
+    "en": "market",
+    "uz": "bozor",
+    "ru": "рынок",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w106",
+    "en": "village",
+    "uz": "qishloq",
+    "ru": "деревня",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w107",
+    "en": "city",
+    "uz": "shahar",
+    "ru": "город",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w108",
+    "en": "street",
+    "uz": "ko‘cha",
+    "ru": "улица",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w109",
+    "en": "garden",
+    "uz": "bog‘cha",
+    "ru": "садик",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "w110",
+    "en": "umbrella",
+    "uz": "soyabon",
+    "ru": "зонт",
+    "kind": "word",
+    "topic": "Shahar",
+    "level": 1
+  },
+  {
+    "id": "new3",
+    "en": "journey",
+    "uz": "sayohat",
+    "ru": "путешествие",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 2
+  },
+  {
+    "id": "new9",
+    "en": "weather",
+    "uz": "ob-havo",
+    "ru": "погода",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 2
+  },
+  {
+    "id": "new10",
+    "en": "experience",
+    "uz": "tajriba",
+    "ru": "опыт",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new11",
+    "en": "knowledge",
+    "uz": "bilim",
+    "ru": "знание",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new12",
+    "en": "success",
+    "uz": "muvaffaqiyat",
+    "ru": "успех",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new13",
+    "en": "responsibility",
+    "uz": "mas’uliyat",
+    "ru": "ответственность",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new14",
+    "en": "opportunity",
+    "uz": "imkoniyat",
+    "ru": "возможность",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new15",
+    "en": "decision",
+    "uz": "qaror",
+    "ru": "решение",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new16",
+    "en": "research",
+    "uz": "tadqiqot",
+    "ru": "исследование",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new17",
+    "en": "education",
+    "uz": "ta’lim",
+    "ru": "образование",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new18",
+    "en": "environment",
+    "uz": "atrof-muhit",
+    "ru": "окружающая среда",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new19",
+    "en": "achievement",
+    "uz": "yutuq",
+    "ru": "достижение",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 3
+  },
+  {
+    "id": "new20",
+    "en": "analysis",
+    "uz": "tahlil",
+    "ru": "анализ",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new21",
+    "en": "strategy",
+    "uz": "strategiya",
+    "ru": "стратегия",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new22",
+    "en": "innovation",
+    "uz": "yangilik",
+    "ru": "инновация",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new23",
+    "en": "investment",
+    "uz": "sarmoya",
+    "ru": "инвестиция",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new24",
+    "en": "development",
+    "uz": "rivojlanish",
+    "ru": "развитие",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new25",
+    "en": "negotiation",
+    "uz": "muzokara",
+    "ru": "переговоры",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new26",
+    "en": "efficiency",
+    "uz": "samaradorlik",
+    "ru": "эффективность",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new27",
+    "en": "evidence",
+    "uz": "dalil",
+    "ru": "доказательство",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new28",
+    "en": "evaluation",
+    "uz": "baholash",
+    "ru": "оценка",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  },
+  {
+    "id": "new29",
+    "en": "sustainability",
+    "uz": "barqarorlik",
+    "ru": "устойчивость",
+    "kind": "word",
+    "topic": "Yangi so‘zlar",
+    "level": 4
+  }
+]
